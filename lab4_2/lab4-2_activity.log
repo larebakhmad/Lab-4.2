@@ -1,0 +1,14 @@
+2025-11-17T23:57:04.678558Z Starting scan host=scanme.nmap.org ports=[21, 22, 23, 25, 53, 80, 110, 143, 443, 587, 3306, 8080, 8443]
+2025-11-17T23:57:04.825326Z scanme.nmap.org:21 -> ConnectionRefusedError (elapsed=0.146s) [Errno 111] Connection refused
+2025-11-17T23:57:04.981629Z scanme.nmap.org:22 -> OPEN (elapsed=0.154s)
+2025-11-17T23:57:05.151604Z scanme.nmap.org:23 -> ConnectionRefusedError (elapsed=0.169s) [Errno 111] Connection refused
+2025-11-17T23:57:05.288040Z scanme.nmap.org:25 -> ConnectionRefusedError (elapsed=0.135s) [Errno 111] Connection refused
+2025-11-17T23:57:05.423210Z scanme.nmap.org:53 -> ConnectionRefusedError (elapsed=0.135s) [Errno 111] Connection refused
+2025-11-17T23:57:05.593299Z scanme.nmap.org:80 -> OPEN (elapsed=0.170s)
+2025-11-17T23:57:05.729404Z scanme.nmap.org:110 -> ConnectionRefusedError (elapsed=0.135s) [Errno 111] Connection refused
+2025-11-17T23:57:05.870163Z scanme.nmap.org:143 -> ConnectionRefusedError (elapsed=0.140s) [Errno 111] Connection refused
+2025-11-17T23:57:06.050789Z scanme.nmap.org:443 -> ConnectionRefusedError (elapsed=0.177s) [Errno 111] Connection refused
+2025-11-17T23:57:06.186878Z scanme.nmap.org:587 -> ConnectionRefusedError (elapsed=0.136s) [Errno 111] Connection refused
+2025-11-17T23:57:06.327392Z scanme.nmap.org:3306 -> ConnectionRefusedError (elapsed=0.140s) [Errno 111] Connection refused
+2025-11-17T23:57:06.471946Z scanme.nmap.org:8080 -> ConnectionRefusedError (elapsed=0.141s) [Errno 111] Connection refused
+2025-11-17T23:57:06.641232Z scanme.nmap.org:8443 -> ConnectionRefusedError (elapsed=0.169s) [Errno 111] Connection refused

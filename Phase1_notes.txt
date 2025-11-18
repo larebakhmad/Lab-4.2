@@ -1,0 +1,11 @@
+Step 1:
+
+connect() returns quickly for open ports; for closed ports
+it may raise ConnectionRefusedError.
+
+- python3 /workspaces/Lab-4.2/scan_quick_socket_demo.py
+- python3 /workspaces/Lab-4.2/scan_quick_socket_demo.py
+
+For filtered ports (blocked by firewall) connect() may time out.
+- 
+Timeouts prevent your program from blocking indefinitely — always set them.
