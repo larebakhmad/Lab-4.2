@@ -7,5 +7,45 @@ it may raise ConnectionRefusedError.
 - python3 /workspaces/Lab-4.2/scan_quick_socket_demo.py
 
 For filtered ports (blocked by firewall) connect() may time out.
-- 
+- Yes, when a port is filtered (packets dropped by a firewall) a TCP connect() usually hangs until the OS TCP
+- timeouts expires (looks like "timed out") rather than immediately failing with ConnectionRefused. Use a
+- socket timeout or non-blocking connect+select()/poll() to detect this reliably.
 Timeouts prevent your program from blocking indefinitely — always set them.
+
+Examples (Python):
+
+- Set a socket timeout:
+  import socket
+
+  s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+  s.settimeout(5.0)  # seconds
+  try:
+	  s.connect(('1.2.3.4', 1234))
+	  print('connected')
+  except socket.timeout:
+	  print('timeout — likely filtered')
+  except ConnectionRefusedError:
+	  print('connection refused — closed port')
+  finally:
+	  s.close()
+
+- Non-blocking connect + select():
+  import socket, select
+
+  s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+  s.setblocking(False)
+  try:
+	  s.connect(('1.2.3.4', 1234))
+  except BlockingIOError:
+	  pass  # connect in progress
+
+  r, w, x = select.select([], [s], [], 5.0)  # 5 second timeout
+  if w:
+	  err = s.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+	  if err == 0:
+		  print('connected')
+	  else:
+		  print('connect failed, errno=', err)
+  else:
+	  print('no response — likely filtered (timeout)')
+  s.close()
